@@ -598,7 +598,7 @@ function readingData(){
   return{sp:sp,items:items,jumps:jumps};
 }
 function names(list){var n=list.map(function(x){return x.c.name;});return n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0];}
-function synthesis(d){
+function patterns(d){
   var all=d.items.concat(d.jumps),out=[];
   if(!all.length)return out;
   var cnt=[0,0,0,0];all.forEach(function(x){cnt[x.c.g]++;});
@@ -665,7 +665,9 @@ function renderReading(){
   }).join('');
   $('entries').innerHTML=h;
   var s=synthesis(d);
-  $('synth').innerHTML=s.length?'<h3 style="margin-bottom:8px">Overall</h3>'+s.map(function(p){return '<p>'+esc(p)+'</p>';}).join(''):'';
+  var mm=overallMeaning(d),pt=patterns(d);
+  $('synth').innerHTML=(mm.length?'<h3 style="margin-bottom:8px">Overall meaning</h3>'+mm.map(function(p){return '<p>'+esc(p).replace(/^In short:/,'<b>In short:</b>')+'</p>';}).join(''):'')+
+    (pt.length?'<h3 style="margin:16px 0 8px">Patterns in the spread</h3>'+pt.map(function(p){return '<p>'+esc(p)+'</p>';}).join(''):'');
   $('synth').hidden=!s.length;
   $('saveBtn').textContent=S.entryId?'Update journal entry':'Save to journal';
 }
@@ -855,6 +857,97 @@ document.addEventListener('keydown',function(e){
 $('pickQ').addEventListener('input',function(){if(S.pick)renderPicker();});
 $('deckQ').addEventListener('input',renderDeck);
 $('question').addEventListener('input',function(){renderReading();});
+
+/* ---------- overall meaning ---------- */
+var TH={
+ trust:['trust','trust the timing and the support around you','difficulty trusting'],
+ rest:['rest and recovery','slow down and restore yourself','pushing on without rest'],
+ action:['taking action','take a clear, practical step','hesitation about acting'],
+ courage:['courage and honesty','stand up for what is true','fear holding you back'],
+ release:['letting go','set down what has finished its work','holding on to what has run its course'],
+ love:['love and care','let love in and share it','closing off from love'],
+ intuition:['intuition','listen to your inner knowing','doubting your instincts'],
+ protection:['protection and safety','protect your energy and keep company that feels safe','feeling unsafe or over-guarded'],
+ growth:['growth','keep nurturing what is growing','a stall in your growth'],
+ change:['change and transformation','welcome the change that is arriving','resistance to change'],
+ wisdom:['wisdom and perspective','gather insight and look at the bigger picture','missing the bigger picture'],
+ peace:['peace','choose harmony over proving a point','conflict you are carrying'],
+ expression:['self-expression and your gifts','let your gifts and your true self be seen','hiding your gifts'],
+ grounding:['stability','stay steady and rooted','feeling ungrounded'],
+ guidance:['guidance from your angels and ancestors','notice the signs and support you are given','overlooking the signs'],
+ intention:['intention and focus','focus your will on what you want to create','scattered focus'],
+ healing:['healing','stay open to healing in body, heart and spirit','a hurt that wants attention'],
+ emotion:['your feelings','honor what you really feel','feelings that are going unheard']
+};
+var CT={'Druid':['trust','grounding'],'Elder':['release','growth'],'Father Sky':['trust','guidance'],'Great Teacher':['wisdom','growth'],'Hermit':['rest','intuition'],'High Priest':['intention','courage'],'High Priestess':['intention','intuition'],'Hunter':['courage','emotion'],'Knight':['courage','wisdom'],'Lady':['growth','love'],'Lord':['action','courage'],'Medicine Mother':['intuition','action'],'Mother Earth':['love','protection'],'Oracle':['wisdom','intuition'],'Peacekeeper':['peace','release'],'Sage':['wisdom','growth'],'Seer':['intuition','intention'],'Shaman':['trust','guidance'],'Shaolin Master':['peace','grounding'],'Shapeshifter':['change','expression'],'She-Wolf':['expression','courage'],'Shield Maiden':['action','protection'],'Spirit Fox':['change','trust'],'Star Ancestor':['guidance','intuition'],'Stargazer':['growth','trust'],'Trader':['growth','expression'],'Traveller':['change','growth'],'Warrior':['courage','protection'],'White Witch':['protection','peace'],'Wise One':['wisdom','grounding'],
+ 'Air Guardian':['change','wisdom'],'Animal Guardian':['intuition','expression'],'Direction Guardian':['guidance','action'],'Earth Guardian':['grounding','protection'],'Fire Guardian':['expression','courage'],'Guardian Angel':['guidance','protection'],'Heart Guardian':['love','healing'],'Magick Guardian':['intention','expression'],'Medicine Guardian':['healing','wisdom'],'Mirror Guardian':['wisdom','healing'],'Protection Guardian':['protection','expression'],'Water Guardian':['emotion','healing'],
+ 'Arrow':['protection','grounding'],'Broken Arrow':['peace','release'],'Drum':['intuition','guidance'],'Eagle':['wisdom','growth'],'Moon':['intuition','emotion'],'Mountains':['grounding','courage'],'Snake':['release','change'],'Stag':['expression','trust'],'Sun':['growth','expression'],
+ 'Autumn':['release','rest'],'Spring':['growth','change'],'Summer':['expression','growth'],'Winter':['rest','healing']};
+function themesOf(c){return CT[c.name]||['guidance'];}
+function adviceOf(c){return TH[themesOf(c)[0]][1];}
+function capFirst(t){return t.charAt(0).toUpperCase()+t.slice(1);}
+function ph(x){return x.c.name+' ("'+x.c.tag+'")';}
+function overallMeaning(d){
+  var all=d.items.concat(d.jumps),out=[];
+  if(!all.length)return out;
+  var sc={},order=[];
+  all.forEach(function(x){themesOf(x.c).forEach(function(k,i){if(!(k in sc)){sc[k]=0;order.push(k);}sc[k]+=i?0.7:1;});});
+  var keys=order.slice().sort(function(a,b){return sc[b]-sc[a];}),t1=keys[0],t2=keys[1],t3=keys[2];
+  if(all.length===1){
+    out.push('This card is about '+TH[t1][0]+(t2?' and '+TH[t2][0]:'')+'.');
+  }else{
+    out.push('Taken together, this reading is mostly about '+TH[t1][0]+(t2?', with '+TH[t2][0]+(t3&&sc[t3]>=1?' and '+TH[t3][0]:'')+' running underneath':'')+'.');
+  }
+  function at(i){var s=S.slots[i];return s?{c:CARDS[s.id],rev:!!s.rev}:null;}
+  var id=d.sp.id,a=at(0),b=at(1),c=at(2),parts=[];
+  if(id==='one'){
+    if(a)parts.push('Your message is '+ph(a)+'. It asks you to '+adviceOf(a.c)+'.');
+  }else if(id==='two'){
+    if(a)parts.push('You are in the energy of '+ph(a)+'.');
+    if(b)parts.push('What to know or do is '+ph(b)+', which asks you to '+adviceOf(b.c)+'.');
+  }else if(id==='three'){
+    if(a)parts.push('Your strength lies in '+ph(a)+'.');
+    if(b)parts.push('Your heart is asking for '+ph(b)+'.');
+    if(c)parts.push('The place to grow is '+ph(c)+', which asks you to '+adviceOf(c.c)+'.');
+  }else if(id==='celtic'){
+    var sp=a,N=b,E=at(2),So=at(3),W=at(4),NE=at(5),SE=at(6),SW=at(7),NW=at(8);
+    if(sp)parts.push('At the centre, '+ph(sp)+' describes your energy right now.');
+    var mid=[];
+    if(E)mid.push('your thoughts (east) are asking for '+ph(E));
+    if(So)mid.push('your desires (south) for '+ph(So));
+    if(W)mid.push('your feelings (west) for '+ph(W));
+    if(mid.length)parts.push('Around it, '+mid.join(', ')+'.');
+    if(N)parts.push('What grounds you (north) is '+ph(N)+'.');
+    var cor=[];
+    if(NE)cor.push('what needs action is '+ph(NE));
+    if(SE)cor.push('where to direct your energy is '+ph(SE));
+    if(SW)cor.push('what to let go of is '+ph(SW));
+    if(NW)cor.push('where your vibration is heading is '+ph(NW));
+    if(cor.length)parts.push('On the corners, '+cor.join('; ')+'.');
+  }else if(id==='past'){
+    var q=[at(0),at(1),at(2),at(3),at(4),at(5),at(6)];
+    if(q[0])parts.push('In that past life you carried the energy of '+ph(q[0])+'.');
+    if(q[1])parts.push('Your gifts then, and still now, come through '+ph(q[1])+'.');
+    if(q[2])parts.push('The challenge was '+ph(q[2])+'.');
+    if(q[3])parts.push('The karma to undo is '+ph(q[3])+'.');
+    if(q[4])parts.push('Support comes through '+ph(q[4])+(q[5]?', which lifts you with '+ph(q[5]):'')+'.');
+    else if(q[5])parts.push('You rise through '+ph(q[5])+'.');
+    if(q[6])parts.push('You are now stepping into '+ph(q[6])+'.');
+  }
+  if(d.jumps.length){
+    parts.push(names(d.jumps)+(d.jumps.length>1?' jumped':' jumped')+' out as extra guidance, and adds '+TH[themesOf(d.jumps[0].c)[0]][0]+' to the picture.');
+  }
+  if(parts.length)out.push(parts.join(' '));
+  var inShort='In short: '+capFirst(TH[t1][1])+(t2?', and '+TH[t2][1]:'')+'.';
+  var rev=all.filter(function(x){return x.rev;});
+  if(rev.length){
+    var bl=[];rev.forEach(function(x){var k=TH[themesOf(x.c)[0]][2];if(bl.indexOf(k)<0)bl.push(k);});
+    inShort+=' '+names(rev)+(rev.length>1?' are':' is')+' reversed, so look closely at '+bl.join(' and ')+'.';
+  }
+  out.push(inShort);
+  return out;
+}
+function synthesis(d){return overallMeaning(d).concat(patterns(d));}
 
 /* ---------- moon, rituals, wheel of the year ---------- */
 var PAGE=[30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,92,94,96,98,100,102,104,106,108,110,112,114,118,120,122,124,126,128,130,132,134,138,140,142,144];
