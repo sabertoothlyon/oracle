@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Angels and Ancestors Oracle</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="An oracle card reading app for the Angels and Ancestors deck, a 55 card set of sacred ones, guardians, warrior symbols and seasons. Draw shuffled digital cards or enter cards you pulled from a physical deck, lay them in a spread, and get a written reading you can hear read aloud and save to a journal. Also shows today's moon phase with moon rituals and a wheel of the year. Dark teal and gold, Celtic lettering. Also called an oracle reader or card reading tool.">
+<meta name="claude:search" content="An oracle card reading app for the Angels and Ancestors deck, a 55 card set of sacred ones, guardians, warrior symbols and seasons. Draw shuffled digital cards or enter cards you pulled from a physical deck, lay them in a spread, and get a written reading you can hear read aloud and save to a journal. Also shows today's moon phase, a birth chart with Rising sign and planets, a round year calendar for notes, with moon rituals and a wheel of the year. Dark teal and gold, Celtic lettering. Also called an oracle reader or card reading tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
@@ -221,6 +221,49 @@ img{max-width:100%}
 .mn-fest p{margin:6px 0 0;font-size:17px;line-height:1.4}
 .mn-note{color:var(--muted);font-size:15px;margin-top:14px}
 @media (max-width:520px){.mn-hero{grid-template-columns:1fr}.mn-hero svg{width:84px;height:84px}}
+
+select{width:100%;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.sky{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:14px 0}
+.sky div{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 14px}
+.sky b{display:block;color:var(--gold);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.sky span{font-size:20px}
+
+input[type=date],input[type=time],input[type=number]{width:100%;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.fstack{display:grid;gap:14px}
+.form2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}
+details summary{cursor:pointer;font-weight:700;padding:6px 0}
+.b3row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.b3{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.b3 b{display:block;color:var(--gold);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.b3 .sg{display:block;font-size:24px;margin-top:2px}
+.b3 small{color:var(--muted)} .b3 p{margin:6px 0 0;font-size:17px;color:var(--muted)}
+.wheelbox{display:grid;place-items:center;padding:8px}
+.wheel{width:min(100%,520px);height:auto;display:block}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:17px}
+th{color:var(--muted);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.bal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.bal div{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center}
+.bal b{text-transform:capitalize}
+.bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--gold)}
+.alist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.alist li{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surface)}
+.alist li.past{opacity:.55}
+.alist small{color:var(--muted)}
+.cyc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.yrwrap{overflow:auto;padding:8px;max-height:88vh}
+#yrSvg{display:block;margin:0 auto;max-width:none;height:auto}
+.hit{cursor:pointer}
+.hit:hover{stroke:var(--gold);stroke-width:1.6}
+.ctl{margin:10px 0;gap:8px 12px}
+.ctl select,.ctl input{width:auto}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.notes li{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px 12px;display:grid;gap:2px}
+.linkish{background:none;border:0;color:var(--gold);text-align:left;padding:0;font:inherit;cursor:pointer;text-decoration:underline}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 </style>
 
 </head>
@@ -241,6 +284,8 @@ b.hidden=false;b.textContent='The app script did not start. '+(window.__errs.len
     <button role="tab" data-act="tab" data-t="reading" aria-selected="true">Reading</button>
     <button role="tab" data-act="tab" data-t="deck" aria-selected="false">The deck</button>
     <button role="tab" data-act="tab" data-t="moon" aria-selected="false">Moon &amp; rituals</button>
+    <button role="tab" data-act="tab" data-t="chart" aria-selected="false">Birth chart</button>
+    <button role="tab" data-act="tab" data-t="year" aria-selected="false">Year wheel</button>
     <button role="tab" data-act="tab" data-t="journal" aria-selected="false">Journal</button>
     <button role="tab" data-act="tab" data-t="prepare" aria-selected="false">Prepare</button>
   </nav>
@@ -256,6 +301,11 @@ b.hidden=false;b.textContent='The app script did not start. '+(window.__errs.len
         <label for="question">Your question or intention (optional)</label>
         <input type="text" id="question" maxlength="200" placeholder="What do I need to know about...">
         <div class="chips" id="sugg"></div>
+      </div>
+      <div>
+        <label for="signSel">Your sun sign (optional)</label>
+        <select id="signSel" data-sign><option value="-1">Not set</option><option value="0">Aries</option><option value="1">Taurus</option><option value="2">Gemini</option><option value="3">Cancer</option><option value="4">Leo</option><option value="5">Virgo</option><option value="6">Libra</option><option value="7">Scorpio</option><option value="8">Sagittarius</option><option value="9">Capricorn</option><option value="10">Aquarius</option><option value="11">Pisces</option></select>
+        <p class="hint" style="margin:6px 0 0">Adds a short note to the overall meaning. It does not change which cards you draw.</p>
       </div>
       <div>
         <label id="modelabel">How are you drawing?</label>
@@ -340,6 +390,14 @@ b.hidden=false;b.textContent='The app script did not start. '+(window.__errs.len
       <p class="mn-note">The moon is worked out on your device from the average length of the lunar cycle, so it can be off by up to about half a day. In the Southern Hemisphere the lit side appears reversed.</p>
     </section>
     <section class="panel">
+      <h2>Your sign and the sky</h2>
+      <label for="signSel2">Your sun sign (optional)</label>
+      <select id="signSel2" data-sign><option value="-1">Not set</option><option value="0">Aries</option><option value="1">Taurus</option><option value="2">Gemini</option><option value="3">Cancer</option><option value="4">Leo</option><option value="5">Virgo</option><option value="6">Libra</option><option value="7">Scorpio</option><option value="8">Sagittarius</option><option value="9">Capricorn</option><option value="10">Aquarius</option><option value="11">Pisces</option></select>
+      <div class="sky" id="skyNow"></div>
+      <div id="skyYou"></div>
+      <p class="mn-note">Sun, Moon and node positions are worked out on your device with standard approximate formulas, accurate to about a degree. Astrology is a tradition of interpretation, so use these notes as reflection prompts, not predictions.</p>
+    </section>
+    <section class="panel">
       <h2>Moon rituals</h2>
       <p class="hint">Eight phases, each with a simple ritual and cards that fit its mood. Today's phase is marked. These are general practices from moon-working traditions, written for this page, not text from the guidebook.</p>
       <div class="mn-phases" id="mnPhases"></div>
@@ -349,6 +407,68 @@ b.hidden=false;b.textContent='The app script did not start. '+(window.__errs.len
       <h2>Wheel of the year</h2>
       <p class="hint">Eight seasonal festivals matched to the Seasons cards. Dates are for the Northern Hemisphere. In the Southern Hemisphere, shift each by six months.</p>
       <div class="mn-wheel" id="mnWheel"></div>
+    </section>
+  </div>
+
+  <!-- CHART -->
+  <div id="tab-chart" hidden>
+    <section class="panel">
+      <h2>Birth chart</h2>
+      <p class="hint">Enter your birth details to see your Moon sign, Rising sign and planets, and to add them to every reading. Everything is calculated on your device and saved only in this browser.</p>
+      <div class="card-box fstack">
+        <div class="form2">
+          <div><label for="bDate">Birth date</label><input type="date" id="bDate"></div>
+          <div><label for="bTime">Birth time</label><input type="time" id="bTime"></div>
+        </div>
+        <label class="chk" for="bUnk"><input type="checkbox" id="bUnk"> I do not know my birth time</label>
+        <div><label for="bPlace">Birth place</label><input type="text" id="bPlace" list="cityList" placeholder="Start typing a city" autocomplete="off"></div>
+        <details id="bCustom"><summary>My place is not listed</summary>
+          <div class="form2" style="margin-top:8px">
+            <div><label for="bLat">Latitude (north is +)</label><input type="number" id="bLat" step="0.0001" placeholder="21.3069"></div>
+            <div><label for="bLon">Longitude (east is +)</label><input type="number" id="bLon" step="0.0001" placeholder="-157.8583"></div>
+            <div><label for="bTz">Time zone name</label><input type="text" id="bTz" list="tzList" placeholder="Pacific/Honolulu" autocomplete="off"></div>
+          </div>
+        </details>
+        <div class="row"><button class="btn primary" data-act="chartcalc">Calculate chart</button><button class="btn" data-act="chartclear">Clear</button></div>
+        <p id="bMsg" role="status" class="hint" style="margin:0"></p>
+      </div>
+      <datalist id="cityList"></datalist><datalist id="tzList"></datalist>
+    </section>
+    <div id="chartOut"></div>
+  </div>
+
+  <!-- YEAR WHEEL -->
+  <div id="tab-year" hidden>
+    <section class="panel">
+      <h2>Year wheel</h2>
+      <p class="hint">A year laid out in rings. From the center out: <b>Center</b> for your intentions, <b>Season</b> for observations, <b>Month</b> for plans and trips, <b>Day</b> for daily notes, and <b>Moon</b> for phases and patterns. Tap any ring or day to write a note.</p>
+      <div class="row ctl">
+        <button class="btn small" data-act="yrprev" aria-label="Previous year">‹</button><b id="yrLabel" style="font-size:22px;min-width:3.2em;text-align:center"></b><button class="btn small" data-act="yrnext" aria-label="Next year">›</button>
+        <button class="btn small" data-act="yrnow">This year</button>
+        <button class="btn small" data-act="yrzout" aria-label="Zoom out">−</button><button class="btn small" data-act="yrzin" aria-label="Zoom in">+</button><button class="btn small" data-act="yrzreset">Reset view</button>
+        <label for="yrHemi" style="margin:0;font-weight:500">Hemisphere</label><select id="yrHemi"><option value="n">Northern</option><option value="s">Southern</option></select>
+      </div>
+      <div class="row ctl"><label for="yrGo" style="margin:0;font-weight:500">Go to a day</label><input type="date" id="yrGo"><button class="btn small" data-act="yrgo">Open</button></div>
+      <div class="card-box yrwrap" id="yrWrap"></div>
+      <p class="mn-note">Moon ring: brighter dots are fuller moons. The open circle is a new moon, the filled circle a full moon, and half circles are quarters. Gold diamonds on the season ring are the eight festivals. The gold line is today.</p>
+      <div id="yrEdit" class="card-box fstack" hidden style="margin-top:14px">
+        <h3 id="yrEditTitle" style="margin:0"></h3>
+        <p id="yrEditInfo" class="hint" style="margin:0"></p>
+        <div><label for="yrText">Your note</label><textarea id="yrText" maxlength="4000"></textarea></div>
+        <div class="row"><button class="btn primary" data-act="yrsave">Save entry</button><button class="btn danger" id="yrDel" data-act="yrdel">Delete</button><button class="btn" data-act="yrcancel">Cancel</button></div>
+        <p class="hint" style="margin:0">Your words stay on this device.</p>
+      </div>
+    </section>
+    <section class="panel"><h2>Your notes this year</h2><ul class="notes" id="yrList"></ul></section>
+    <section class="panel"><h2>Moon phases and festivals</h2><div class="twocol"><div><b>Moon phases</b><ul class="alist" id="yrPhases"></ul></div><div><b>Festivals</b><ul class="alist" id="yrFest"></ul></div></div></section>
+    <section class="panel"><h2>Back up or move your notes</h2>
+      <p class="hint">Notes are saved in this browser. Copy the backup text to keep it, or paste a backup below to bring notes in.</p>
+      <div class="fstack">
+        <textarea id="yrJson" readonly aria-label="Backup text" style="min-height:120px;font-family:monospace;font-size:14px"></textarea>
+        <div class="row"><button class="btn" data-act="yrcopy">Copy backup</button></div>
+        <label for="yrImp" style="margin:0">Paste a backup to import</label><textarea id="yrImp" style="min-height:90px"></textarea>
+        <div class="row"><button class="btn" data-act="yrimport">Import notes</button><span id="yrMsg" class="hint" role="status"></span></div>
+      </div>
     </section>
   </div>
 
@@ -527,7 +647,7 @@ function cardHTML(c,o){
 
 /* ---------- state ---------- */
 var S={tab:'reading',spread:'three',mode:'digital',slots:[],jumpers:[],deck:[],anim:-1,entryId:null,speaking:false,delArm:null,
-  pick:null,deckG:-1};
+  pick:null,deckG:-1,sign:-1};
 function spread(){return SPREADS.filter(function(s){return s.id===S.spread;})[0];}
 function resetSlots(){S.slots=spread().pos.map(function(){return null;});S.jumpers=[];S.entryId=null;S.anim=-1;}
 function used(){var u={};S.slots.forEach(function(s){if(s)u[s.id]=1;});S.jumpers.forEach(function(s){u[s.id]=1;});return u;}
@@ -546,7 +666,7 @@ function newStatus(){var f=S.slots.filter(Boolean).length;return f+' of '+S.slot
 
 /* ---------- rendering ---------- */
 function renderTabs(){
-  ['reading','deck','moon','journal','prepare'].forEach(function(t){$('tab-'+t).hidden=S.tab!==t;});
+  ['reading','deck','moon','chart','year','journal','prepare'].forEach(function(t){$('tab-'+t).hidden=S.tab!==t;});
   Array.prototype.forEach.call(document.querySelectorAll('nav [data-t]'),function(b){b.setAttribute('aria-selected',b.dataset.t===S.tab?'true':'false');});
 }
 function renderSpreads(){
@@ -753,7 +873,7 @@ function stopSpeak(){try{if(window.speechSynthesis)speechSynthesis.cancel();}cat
 function afterChange(){renderBoard();renderControls();renderReading();S.anim=-1;}
 
 var actions={
-  tab:function(t){S.tab=t.dataset.t;renderTabs();if(S.tab==='deck')renderDeck();if(S.tab==='moon')renderMoon();if(S.tab==='journal')renderJournal();window.scrollTo(0,0);},
+  tab:function(t){S.tab=t.dataset.t;renderTabs();if(S.tab==='deck')renderDeck();if(S.tab==='moon'){renderMoon();renderSky();}if(S.tab==='chart')renderChart();if(S.tab==='year')renderYear();if(S.tab==='journal')renderJournal();window.scrollTo(0,0);},
   spread:function(t){if(S.spread===t.dataset.id)return;stopSpeak();S.spread=t.dataset.id;resetSlots();renderAll();},
   sugg:function(t){$('question').value=spread().sugg[+t.dataset.i];renderReading();},
   mode:function(t){S.mode=t.dataset.m;renderMode();},
@@ -938,6 +1058,8 @@ function overallMeaning(d){
     parts.push(names(d.jumps)+(d.jumps.length>1?' jumped':' jumped')+' out as extra guidance, and adds '+TH[themesOf(d.jumps[0].c)[0]][0]+' to the picture.');
   }
   if(parts.length)out.push(parts.join(' '));
+  if(S.sign>=0)out.push(signNote(all,t1));
+  chartNotes(all).forEach(function(p){out.push(p);});
   var inShort='In short: '+capFirst(TH[t1][1])+(t2?', and '+TH[t2][1]:'')+'.';
   var rev=all.filter(function(x){return x.rev;});
   if(rev.length){
@@ -949,10 +1071,150 @@ function overallMeaning(d){
 }
 function synthesis(d){return overallMeaning(d).concat(patterns(d));}
 
+/* ---------- zodiac ---------- */
+var SIGNS=[
+ {n:'Aries',el:'Fire',mod:'cardinal',rul:'Mars',kw:'bold, direct and quick to begin',aff:['action','courage'],str:['rest','peace']},
+ {n:'Taurus',el:'Earth',mod:'fixed',rul:'Venus',kw:'steady, sensual and loyal',aff:['grounding','love'],str:['change']},
+ {n:'Gemini',el:'Air',mod:'mutable',rul:'Mercury',kw:'curious, quick and talkative',aff:['wisdom','expression'],str:['grounding','rest']},
+ {n:'Cancer',el:'Water',mod:'cardinal',rul:'the Moon',kw:'protective, intuitive and nurturing',aff:['love','protection','emotion'],str:['release']},
+ {n:'Leo',el:'Fire',mod:'fixed',rul:'the Sun',kw:'warm, creative and proud',aff:['expression','courage'],str:['release','peace']},
+ {n:'Virgo',el:'Earth',mod:'mutable',rul:'Mercury',kw:'careful, practical and helpful',aff:['healing','wisdom','grounding'],str:['trust']},
+ {n:'Libra',el:'Air',mod:'cardinal',rul:'Venus',kw:'fair-minded, harmonious and relationship-focused',aff:['peace','love'],str:['action','courage']},
+ {n:'Scorpio',el:'Water',mod:'fixed',rul:'Mars and Pluto',kw:'intense, private and transformative',aff:['change','release','intuition'],str:['trust']},
+ {n:'Sagittarius',el:'Fire',mod:'mutable',rul:'Jupiter',kw:'adventurous, honest and optimistic',aff:['growth','trust'],str:['grounding']},
+ {n:'Capricorn',el:'Earth',mod:'cardinal',rul:'Saturn',kw:'disciplined, ambitious and dependable',aff:['grounding','action'],str:['rest','trust']},
+ {n:'Aquarius',el:'Air',mod:'fixed',rul:'Saturn and Uranus',kw:'original, independent and humane',aff:['wisdom','change'],str:['emotion']},
+ {n:'Pisces',el:'Water',mod:'mutable',rul:'Jupiter and Neptune',kw:'dreamy, compassionate and open to everything',aff:['intuition','healing','emotion'],str:['protection','action']}
+];
+/* ---------- astronomy (low-precision, good to about a degree) ---------- */
+var RAD=Math.PI/180;
+function norm360(x){return((x%360)+360)%360;}
+function dJ(d){return d.getTime()/86400000+2440587.5-2451545.0;}
+function sunLon(d){var n=dJ(d),L=280.460+0.9856474*n,g=(357.528+0.9856003*n)*RAD;return norm360(L+1.915*Math.sin(g)+0.020*Math.sin(2*g));}
+function moonLon(d){var n=dJ(d),L=218.316+13.176396*n,M=(134.963+13.064993*n)*RAD,Ms=(357.529+0.98560*n)*RAD,D=(297.850+12.190749*n)*RAD,F=(93.272+13.229350*n)*RAD;
+  return norm360(L+6.289*Math.sin(M)+1.274*Math.sin(2*D-M)+0.658*Math.sin(2*D)+0.214*Math.sin(2*M)-0.186*Math.sin(Ms)-0.114*Math.sin(2*F));}
+function nodeLon(d){return norm360(125.044-0.0529539*dJ(d));}
+function sgn(lon){return Math.floor(lon/30);}
+
+/* orbital elements: N,dN, i,di, w,dw, a,da, e,de, M,dM  (degrees and AU, per day from 1999-12-31 0h UT) */
+var EL={
+ sun:[0,0,0,0,282.9404,4.70935e-5,1,0,0.016709,-1.151e-9,356.0470,0.9856002585],
+ mercury:[48.3313,3.24587e-5,7.0047,5.00e-8,29.1241,1.01444e-5,0.387098,0,0.205635,5.59e-10,168.6562,4.0923344368],
+ venus:[76.6799,2.46590e-5,3.3946,2.75e-8,54.8910,1.38374e-5,0.723330,0,0.006773,-1.302e-9,48.0052,1.6021302244],
+ mars:[49.5574,2.11081e-5,1.8497,-1.78e-8,286.5016,2.92961e-5,1.523688,0,0.093405,2.516e-9,18.6021,0.5240207766],
+ jupiter:[100.4542,2.76854e-5,1.3030,-1.557e-7,273.8777,1.64505e-5,5.20256,0,0.048498,4.469e-9,19.8950,0.0830853001],
+ saturn:[113.6634,2.38980e-5,2.4886,-1.081e-7,339.3939,2.97661e-5,9.55475,0,0.055546,-9.499e-9,316.9670,0.0334442282],
+ uranus:[74.0005,1.3978e-5,0.7733,1.9e-8,96.6612,3.0565e-5,19.18171,-1.55e-8,0.047318,7.45e-9,142.5905,0.011725806],
+ neptune:[131.7806,3.0173e-5,1.7700,-2.55e-7,272.8461,-6.027e-6,30.05826,3.313e-8,0.008606,2.15e-9,260.2471,0.005995147]
+};
+function elMean(k,ds){var p=EL[k];return norm360(p[10]+p[11]*ds);}
+function helio(k,ds){
+  var p=EL[k],N=(p[0]+p[1]*ds)*RAD,i=(p[2]+p[3]*ds)*RAD,w=(p[4]+p[5]*ds)*RAD,a=p[6]+p[7]*ds,e=p[8]+p[9]*ds,M=elMean(k,ds)*RAD;
+  var E=M;for(var it=0;it<40;it++){var dE=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));E-=dE;if(Math.abs(dE)<1e-10)break;}
+  var xv=a*(Math.cos(E)-e),yv=a*Math.sqrt(1-e*e)*Math.sin(E),v=Math.atan2(yv,xv),r=Math.sqrt(xv*xv+yv*yv),vw=v+w;
+  var x=r*(Math.cos(N)*Math.cos(vw)-Math.sin(N)*Math.sin(vw)*Math.cos(i)),
+      y=r*(Math.sin(N)*Math.cos(vw)+Math.cos(N)*Math.sin(vw)*Math.cos(i)),
+      z=r*Math.sin(vw)*Math.sin(i);
+  var lon=Math.atan2(y,x)/RAD,lat=Math.atan2(z,Math.sqrt(x*x+y*y))/RAD;
+  var Mj=elMean('jupiter',ds),Ms=elMean('saturn',ds),Mu=elMean('uranus',ds);
+  function s(x){return Math.sin(x*RAD);}function c(x){return Math.cos(x*RAD);}
+  if(k==='jupiter')lon+=-0.332*s(2*Mj-5*Ms-67.6)-0.056*s(2*Mj-2*Ms+21)+0.042*s(3*Mj-5*Ms+21)-0.036*s(Mj-2*Ms)+0.022*c(Mj-Ms)+0.023*s(2*Mj-3*Ms+52)-0.016*s(Mj-5*Ms-69);
+  if(k==='saturn'){lon+=0.812*s(2*Mj-5*Ms-67.6)-0.229*c(2*Mj-4*Ms-2)+0.119*s(Mj-2*Ms-3)+0.046*s(2*Mj-6*Ms-69)+0.014*s(Mj-3*Ms+32);lat+=-0.020*c(2*Mj-4*Ms-2)+0.018*s(2*Mj-6*Ms-49);}
+  if(k==='uranus')lon+=0.040*s(Ms-2*Mu+6)+0.035*s(Ms-3*Mu+33)-0.015*s(Mj-Mu+20);
+  if(k==='sun')return{x:r*Math.cos(vw),y:r*Math.sin(vw),z:0,r:r};
+  return{x:r*Math.cos(lat*RAD)*Math.cos(lon*RAD),y:r*Math.cos(lat*RAD)*Math.sin(lon*RAD),z:r*Math.sin(lat*RAD),r:r};
+}
+function plutoHelio(d){
+  var n=dJ(d),T=n/36525,S=(50.03+0.033459652*n)*RAD,P=(238.95+0.003968789*n)*RAD;
+  function sn(x){return Math.sin(x);}function cs(x){return Math.cos(x);}
+  var lon=238.9508+0.00400703*n-19.799*sn(P)+19.848*cs(P)+0.897*sn(2*P)-4.956*cs(2*P)+0.610*sn(3*P)+1.211*cs(3*P)-0.341*sn(4*P)-0.190*cs(4*P)+0.128*sn(5*P)-0.034*cs(5*P)-0.038*sn(6*P)+0.031*cs(6*P)+0.020*sn(S-P)-0.010*cs(S-P);
+  var lat=-3.9082-5.453*sn(P)-14.975*cs(P)+3.527*sn(2*P)+1.673*cs(2*P)-1.051*sn(3*P)+0.328*cs(3*P)+0.179*sn(4*P)-0.292*cs(4*P)+0.019*sn(5*P)+0.100*cs(5*P)-0.031*sn(S-P)-0.023*cs(S-P);
+  var r=40.72+6.68*sn(P)+6.90*cs(P)-1.18*sn(2*P)-0.03*cs(2*P)+0.15*sn(3*P)-0.14*cs(3*P);
+  lon+=1.396971*T; /* J2000 to equinox of date */
+  return{x:r*cs(lat*RAD)*cs(lon*RAD),y:r*cs(lat*RAD)*sn(lon*RAD),z:r*sn(lat*RAD),r:r};
+}
+function geoLon(k,d){
+  var ds=dJ(d)+1.5,sun=helio('sun',ds),h=k==='pluto'?plutoHelio(d):helio(k,ds);
+  return norm360(Math.atan2(h.y+sun.y,h.x+sun.x)/RAD);
+}
+function lonOf(k,d){
+  if(k==='sun')return sunLon(d);
+  if(k==='moon')return moonLon(d);
+  if(k==='node')return nodeLon(d);
+  return geoLon(k,d);
+}
+function isRetro(k,d){
+  if(k==='sun'||k==='moon')return false;
+  if(k==='node')return true;
+  var a=lonOf(k,d),b=lonOf(k,new Date(d.getTime()+86400000)),df=((b-a+540)%360)-180;
+  return df<0;
+}
+function gmst(d){var T=dJ(d);return norm360(280.46061837+360.98564736629*T+0.000387933*Math.pow(T/36525,2));}
+function angles(d,lat,lonE){
+  var th=norm360(gmst(d)+lonE)*RAD,eps=(23.4392911-0.0130042*dJ(d)/36525)*RAD,phi=lat*RAD;
+  var mc=norm360(Math.atan2(Math.sin(th),Math.cos(th)*Math.cos(eps))/RAD);
+  var asc=norm360(Math.atan2(Math.cos(th),-(Math.sin(th)*Math.cos(eps)+Math.tan(phi)*Math.sin(eps)))/RAD);
+  if(norm360(asc-mc)>180)asc=norm360(asc+180);
+  return{asc:asc,mc:mc};
+}
+function tzLocalToUtc(tz,y,mo,da,h,mi){
+  var guess=Date.UTC(y,mo-1,da,h,mi);
+  function off(t){var f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}),p={};
+    f.formatToParts(new Date(t)).forEach(function(x){p[x.type]=x.value;});
+    return(Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-t)/60000;}
+  var o=off(guess),t=guess-o*60000,o2=off(t);
+  if(o2!==o){t=guess-o2*60000;o=o2;}
+  return{utc:new Date(t),offMin:o};
+}
+
+function art(w){return /^[aeiou]/i.test(w)?'an ':'a ';}
+function fmtMY(d){return d.toLocaleDateString('en',{month:'short',year:'numeric'});}
+function nodeRuns(si){
+  var now=new Date(),runs=[],cur=null,t;
+  for(var m=-300;m<=300;m++){
+    t=new Date(now.getFullYear(),now.getMonth()+m,15);
+    var ns=sgn(nodeLon(t)),role=ns===si?'North':((ns+6)%12===si?'South':null);
+    if(role&&cur&&cur.role===role)cur.end=t;
+    else if(role){cur={role:role,start:t,end:t};runs.push(cur);}
+    else cur=null;
+  }
+  return runs;
+}
+function signNote(all,t1){
+  var g=SIGNS[S.sign],a=/^[AEIOU]/.test(g.n)?'an ':'a ';
+  var rel=g.aff.indexOf(t1)>-1?'is a natural strength for you':(g.str.indexOf(t1)>-1?'asks you to stretch beyond your usual habits':'gives you something fresh to work with');
+  var out='For you as '+a+g.n+' ('+art(g.el)+g.el.toLowerCase()+' sign, '+g.mod+', ruled by '+g.rul+', often '+g.kw+'), this reading\'s main theme of '+TH[t1][0]+' '+rel+'.';
+  var eg=g.el+' Guardian';
+  if(all.some(function(x){return x.c.name===eg;}))out+=' The '+eg+' is your own element, so take its message personally.';
+  return out;
+}
+function renderSky(){
+  var now=new Date(),su=sgn(sunLon(now)),mo=sgn(moonLon(now)),nn=sgn(nodeLon(now)),sn=(nn+6)%12;
+  $('skyNow').innerHTML='<div><b>Sun</b><span>'+SIGNS[su].n+'</span></div><div><b>Moon</b><span>'+SIGNS[mo].n+'</span></div><div><b>North Node</b><span>'+SIGNS[nn].n+'</span></div><div><b>South Node</b><span>'+SIGNS[sn].n+'</span></div>';
+  var h='';
+  if(S.sign>=0){
+    var g=SIGNS[S.sign],runs=nodeRuns(S.sign),cur=null,last=null,next=null;
+    runs.forEach(function(r){if(r.start<=now&&r.end>=now)cur=r;else if(r.end<now)last=r;else if(!next)next=r;});
+    h+='<h3 style="margin:6px 0">'+esc(g.n)+'</h3><p>'+esc(g.n)+' is '+art(g.el)+g.el.toLowerCase()+' sign, '+g.mod+', ruled by '+esc(g.rul)+'.</p>';
+    if(su===S.sign)h+='<p>The Sun is in your sign now. It is your birthday season, a natural time for a reading about the year ahead.</p>';
+    if(mo===S.sign)h+='<p>The Moon is in your sign today, which often makes feelings and intuition easier to read.</p>';
+    h+='<p><b>The 18-year cycle.</b> ';
+    if(cur)h+='The lunar nodes are on your sign right now. It hosts the '+cur.role+' Node until about '+fmtMY(cur.end)+'. ';
+    if(last)h+='Last: '+last.role+' Node in '+esc(g.n)+', about '+fmtMY(last.start)+' to '+fmtMY(last.end)+'. ';
+    if(next)h+='Next: '+next.role+' Node, about '+fmtMY(next.start)+' to '+fmtMY(next.end)+'. ';
+    h+='</p><p class="hint">The nodes take about 18.6 years to circle the zodiac and spend roughly 18 months in each sign pair. So every sign hosts a node about every nine years, in alternating roles, and returns to the same role about every 18.6 years. Astrologers read the North Node as a direction of growth and the South Node as familiar habits and past gifts.</p>';
+  }else h='<p class="hint">Choose your sign to see when the lunar nodes last crossed it and when they return.</p>';
+  $('skyYou').innerHTML=h;
+}
+function setSign(v){S.sign=+v;store('aa-oracle-sign-v1',S.sign);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sign]'),function(e){e.value=String(S.sign);});
+  renderReading();renderSky();}
+document.addEventListener('change',function(e){if(e.target.matches&&e.target.matches('[data-sign]'))setSign(e.target.value);});
+
 /* ---------- moon, rituals, wheel of the year ---------- */
 var PAGE=[30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,92,94,96,98,100,102,104,106,108,110,112,114,118,120,122,124,126,128,130,132,134,138,140,142,144];
 var SYN=29.530588853,BASE=2451550.1; /* new moon of 6 Jan 2000, 18:14 UTC */
-function moonAge(d){var jd=d.getTime()/86400000+2440587.5;return(((jd-BASE)%SYN)+SYN)%SYN;}
+function moonAge(d){return norm360(moonLon(d)-sunLon(d))/360*SYN;}
 var PH=[
  {n:'New Moon',f:'Intend',c:['Moon','Seer','Hermit'],t:'Plant one seed. Write a single intention in the present tense, light a candle and draw a card to name the energy you are starting with. Keep it to one intention so it stays clear.'},
  {n:'Waxing Crescent',f:'Take a first step',c:['Spring','Stargazer','Traveller'],t:'Turn the intention into three small actions and do the first one today. Keep your chosen card where you will see it as a reminder.'},
@@ -1001,8 +1263,352 @@ function renderMoon(){
   }).join('');
 }
 
+/* ---------- birth chart ---------- */
+var CITIES=[
+['Honolulu, Hawaii',21.3069,-157.8583,'Pacific/Honolulu'],['Hilo, Hawaii',19.7297,-155.09,'Pacific/Honolulu'],['Kahului, Hawaii',20.8893,-156.4729,'Pacific/Honolulu'],['Lihue, Hawaii',21.9811,-159.3711,'Pacific/Honolulu'],
+['Phoenix, Arizona',33.4484,-112.074,'America/Phoenix'],['Tucson, Arizona',32.2226,-110.9747,'America/Phoenix'],
+['Los Angeles, California',34.0522,-118.2437,'America/Los_Angeles'],['San Diego, California',32.7157,-117.1611,'America/Los_Angeles'],['San Francisco, California',37.7749,-122.4194,'America/Los_Angeles'],['Sacramento, California',38.5816,-121.4944,'America/Los_Angeles'],
+['Seattle, Washington',47.6062,-122.3321,'America/Los_Angeles'],['Portland, Oregon',45.5152,-122.6784,'America/Los_Angeles'],['Las Vegas, Nevada',36.1699,-115.1398,'America/Los_Angeles'],
+['Boise, Idaho',43.615,-116.2023,'America/Boise'],['Salt Lake City, Utah',40.7608,-111.891,'America/Denver'],['Denver, Colorado',39.7392,-104.9903,'America/Denver'],['Albuquerque, New Mexico',35.0844,-106.6504,'America/Denver'],
+['Dallas, Texas',32.7767,-96.797,'America/Chicago'],['Houston, Texas',29.7604,-95.3698,'America/Chicago'],['Austin, Texas',30.2672,-97.7431,'America/Chicago'],['San Antonio, Texas',29.4241,-98.4936,'America/Chicago'],
+['Oklahoma City, Oklahoma',35.4676,-97.5164,'America/Chicago'],['Kansas City, Missouri',39.0997,-94.5786,'America/Chicago'],['Minneapolis, Minnesota',44.9778,-93.265,'America/Chicago'],['Chicago, Illinois',41.8781,-87.6298,'America/Chicago'],
+['St. Louis, Missouri',38.627,-90.1994,'America/Chicago'],['New Orleans, Louisiana',29.9511,-90.0715,'America/Chicago'],['Memphis, Tennessee',35.1495,-90.049,'America/Chicago'],['Nashville, Tennessee',36.1627,-86.7816,'America/Chicago'],
+['Atlanta, Georgia',33.749,-84.388,'America/New_York'],['Miami, Florida',25.7617,-80.1918,'America/New_York'],['Orlando, Florida',28.5383,-81.3792,'America/New_York'],['Charlotte, North Carolina',35.2271,-80.8431,'America/New_York'],
+['Washington, DC',38.9072,-77.0369,'America/New_York'],['Philadelphia, Pennsylvania',39.9526,-75.1652,'America/New_York'],['New York, New York',40.7128,-74.006,'America/New_York'],['Boston, Massachusetts',42.3601,-71.0589,'America/New_York'],
+['Detroit, Michigan',42.3314,-83.0458,'America/Detroit'],['Cleveland, Ohio',41.4993,-81.6944,'America/New_York'],['Pittsburgh, Pennsylvania',40.4406,-79.9959,'America/New_York'],['Anchorage, Alaska',61.2181,-149.9003,'America/Anchorage'],
+['Toronto, Canada',43.6532,-79.3832,'America/Toronto'],['Vancouver, Canada',49.2827,-123.1207,'America/Vancouver'],['Montreal, Canada',45.5017,-73.5673,'America/Toronto'],['Mexico City, Mexico',19.4326,-99.1332,'America/Mexico_City'],
+['London, England',51.5074,-0.1278,'Europe/London'],['Dublin, Ireland',53.3498,-6.2603,'Europe/Dublin'],['Paris, France',48.8566,2.3522,'Europe/Paris'],['Berlin, Germany',52.52,13.405,'Europe/Berlin'],['Madrid, Spain',40.4168,-3.7038,'Europe/Madrid'],
+['Rome, Italy',41.9028,12.4964,'Europe/Rome'],['Amsterdam, Netherlands',52.3676,4.9041,'Europe/Amsterdam'],['Stockholm, Sweden',59.3293,18.0686,'Europe/Stockholm'],['Athens, Greece',37.9838,23.7275,'Europe/Athens'],['Istanbul, Turkey',41.0082,28.9784,'Europe/Istanbul'],
+['Cairo, Egypt',30.0444,31.2357,'Africa/Cairo'],['Lagos, Nigeria',6.5244,3.3792,'Africa/Lagos'],['Nairobi, Kenya',-1.2921,36.8219,'Africa/Nairobi'],['Johannesburg, South Africa',-26.2041,28.0473,'Africa/Johannesburg'],
+['Tel Aviv, Israel',32.0853,34.7818,'Asia/Jerusalem'],['Dubai, UAE',25.2048,55.2708,'Asia/Dubai'],['Mumbai, India',19.076,72.8777,'Asia/Kolkata'],['Delhi, India',28.6139,77.209,'Asia/Kolkata'],
+['Bangkok, Thailand',13.7563,100.5018,'Asia/Bangkok'],['Singapore',1.3521,103.8198,'Asia/Singapore'],['Hong Kong',22.3193,114.1694,'Asia/Hong_Kong'],['Manila, Philippines',14.5995,120.9842,'Asia/Manila'],
+['Beijing, China',39.9042,116.4074,'Asia/Shanghai'],['Seoul, South Korea',37.5665,126.978,'Asia/Seoul'],['Tokyo, Japan',35.6762,139.6503,'Asia/Tokyo'],
+['Sydney, Australia',-33.8688,151.2093,'Australia/Sydney'],['Melbourne, Australia',-37.8136,144.9631,'Australia/Melbourne'],['Auckland, New Zealand',-36.8485,174.7633,'Pacific/Auckland'],
+['Sao Paulo, Brazil',-23.5505,-46.6333,'America/Sao_Paulo'],['Buenos Aires, Argentina',-34.6037,-58.3816,'America/Argentina/Buenos_Aires'],['Bogota, Colombia',4.711,-74.0721,'America/Bogota'],['Lima, Peru',-12.0464,-77.0428,'America/Lima'],['Santiago, Chile',-33.4489,-70.6693,'America/Santiago']
+];
+var PNAME={sun:'Sun',moon:'Moon',mercury:'Mercury',venus:'Venus',mars:'Mars',jupiter:'Jupiter',saturn:'Saturn',uranus:'Uranus',neptune:'Neptune',pluto:'Pluto',node:'North Node',asc:'Rising',mc:'Midheaven'};
+var PWHAT={sun:'your core identity',moon:'your emotional needs and instincts',mercury:'how you think and talk',venus:'how you love and what you value',mars:'how you act and go after what you want',jupiter:'where you grow and find luck',saturn:'where you build discipline and learn lasting lessons',uranus:'where you break from the usual',neptune:'where you dream and idealize',pluto:'where you transform deeply',node:'the direction your growth points',asc:'how you come across and meet new situations',mc:'your public path and calling'};
+var PGL={sun:'\u2609\uFE0E',moon:'\u263D\uFE0E',mercury:'\u263F\uFE0E',venus:'\u2640\uFE0E',mars:'\u2642\uFE0E',jupiter:'\u2643\uFE0E',saturn:'\u2644\uFE0E',uranus:'\u2645\uFE0E',neptune:'\u2646\uFE0E',pluto:'\u2647\uFE0E',node:'\u260A\uFE0E',asc:'AC',mc:'MC'};
+var SGL=['\u2648','\u2649','\u264A','\u264B','\u264C','\u264D','\u264E','\u264F','\u2650','\u2651','\u2652','\u2653'].map(function(g){return g+'\uFE0E';});
+var HT=['','self and appearance','money and possessions','communication and siblings','home and family','creativity, romance and play','work, routine and health','partnerships','shared resources and transformation','beliefs, travel and learning','career and reputation','friends and hopes','rest, privacy and the unseen'];
+var BODIES=['sun','moon','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto','node'];
+var ELN=['Fire','Earth','Air','Water'],MODN=['cardinal','fixed','mutable'];
+var TRM={jupiter:'a time of growth, opportunity and optimism',saturn:'a time of responsibility, testing and steady building',uranus:'a time of sudden change and a need for freedom',neptune:'a time of dreaminess, inspiration or fog',pluto:'a time of deep, lasting transformation'};
+var ASPS=[['conjunct',0,7],['sextile',60,4],['square',90,6],['trine',120,6],['opposite',180,7]];
+function dm(lon){var d=Math.floor(lon%30),m=Math.floor(((lon%30)-d)*60);return d+'\u00B0'+(m<10?'0':'')+m+'\u2032';}
+function sdiff(a,b){return((a-b+540)%360)-180;}
+function cityNamed(n){n=(n||'').trim().toLowerCase();return CITIES.filter(function(c){return c[0].toLowerCase()===n;})[0]||null;}
+function computeChart(inp){
+  var p=inp.date.split('-').map(Number),tm=(inp.unk||!inp.time)?[12,0]:inp.time.split(':').map(Number);
+  var r=tzLocalToUtc(inp.tz,p[0],p[1],p[2],tm[0],tm[1]),utc=r.utc;
+  var ang=inp.unk?null:angles(utc,inp.lat,inp.lon),asign=ang?sgn(ang.asc):null;
+  var b=BODIES.map(function(k){var l=lonOf(k,utc);return{k:k,lon:l,sign:sgn(l),retro:isRetro(k,utc),house:ang?((sgn(l)-asign+12)%12)+1:0};});
+  var sw=false;
+  if(inp.unk){var a=sgn(moonLon(new Date(utc.getTime()-43200000))),c=sgn(moonLon(new Date(utc.getTime()+43200000)));sw=a!==c;}
+  return{inp:inp,utc:utc,offMin:r.offMin,bodies:b,asc:ang?ang.asc:null,mc:ang?ang.mc:null,unk:!!inp.unk,moonSwitch:sw};
+}
+function bodyOf(c,k){return c.bodies.filter(function(x){return x.k===k;})[0];}
+function pts(c){var o=c.bodies.filter(function(x){return x.k!=='node';}).map(function(x){return{k:x.k,lon:x.lon};});if(c.asc!==null){o.push({k:'asc',lon:c.asc});o.push({k:'mc',lon:c.mc});}return o;}
+function aspectsAmong(list,cross){
+  var out=[];
+  for(var i=0;i<list.length;i++)for(var j=i+1;j<list.length;j++){
+    var A=list[i],B=list[j],d=Math.abs(sdiff(A.lon,B.lon));
+    ASPS.forEach(function(s){var lum=A.k==='sun'||A.k==='moon'||B.k==='sun'||B.k==='moon',orb=s[2]-(lum?0:2),o=Math.abs(d-s[1]);
+      if(o<=orb)out.push({a:A.k,b:B.k,n:s[0],orb:o});});
+  }
+  return out.sort(function(x,y){return x.orb-y.orb;});
+}
+function balance(c){
+  var el=[0,0,0,0],mo=[0,0,0],list=c.bodies.filter(function(x){return ['sun','moon','mercury','venus','mars','jupiter','saturn'].indexOf(x.k)>-1;}).map(function(x){return x.sign;});
+  if(c.asc!==null)list.push(sgn(c.asc));
+  list.forEach(function(s){el[s%4]++;mo[s%3]++;});
+  return{el:el,mo:mo,n:list.length};
+}
+function crossings(k,natal,from,to,step){
+  var out=[],prev=null;
+  for(var t=from.getTime();t<=to.getTime();t+=step*86400000){var d=sdiff(lonOf(k,new Date(t)),natal);
+    if(prev!==null&&Math.abs(d)<25&&((prev<0&&d>=0)||(prev>0&&d<=0)))out.push(new Date(t));
+    prev=d;}
+  return out;
+}
+function cycles(c){
+  var birth=c.utc,sat=bodyOf(c,'saturn').lon,jup=bodyOf(c,'jupiter').lon,now=new Date(),out={node:[],saturn:[],jupiter:[]};
+  for(var k=1;k<=5;k++){var d=new Date(birth.getTime()+k*6798.38*86400000);out.node.push({d:d,age:(d-birth)/31557600000,past:d<now});}
+  [1,2,3].forEach(function(n){var ctr=new Date(birth.getTime()+n*29.457*31557600000),x=crossings('saturn',sat,new Date(ctr.getTime()-500*86400000),new Date(ctr.getTime()+500*86400000),4);
+    if(x.length)out.saturn.push({a:x[0],b:x[x.length-1],age:(x[0]-birth)/31557600000,past:x[x.length-1]<now});});
+  for(var n2=1;n2<=7;n2++){var ct=new Date(birth.getTime()+n2*11.862*31557600000),y=crossings('jupiter',jup,new Date(ct.getTime()-250*86400000),new Date(ct.getTime()+250*86400000),3);
+    if(y.length)out.jupiter.push({a:y[0],b:y[y.length-1],age:(y[0]-birth)/31557600000,past:y[y.length-1]<now});}
+  return out;
+}
+function transitsNow(c){
+  var now=new Date(),res=[],targets=pts(c).filter(function(x){return ['sun','moon','asc','mc'].indexOf(x.k)>-1;});
+  ['jupiter','saturn','uranus','neptune','pluto'].forEach(function(k){
+    var l=lonOf(k,now);
+    targets.forEach(function(t){var d=Math.abs(sdiff(l,t.lon));
+      [['conjunct',0],['square',90],['opposite',180],['trine',120]].forEach(function(s){var o=Math.abs(d-s[1]);if(o<=(k==='jupiter'?2:3))res.push({p:k,t:t.k,n:s[0],orb:o});});});
+  });
+  return res.sort(function(a,b){return a.orb-b.orb;});
+}
+function chartNotes(all){
+  var c=S.chart,out=[];if(!c)return out;
+  var sun=bodyOf(c,'sun'),moon=bodyOf(c,'moon'),parts=[];
+  var big='Your chart: Sun in '+SIGNS[sun.sign].n+', Moon in '+SIGNS[moon.sign].n+(c.asc!==null?', Rising in '+SIGNS[sgn(c.asc)].n:'')+'.';
+  function match(si){var g=SIGNS[si],a=null,s=null;
+    all.forEach(function(x){var th=themesOf(x.c);if(!a&&th.some(function(t){return g.aff.indexOf(t)>-1;}))a=x;if(!s&&th.some(function(t){return g.str.indexOf(t)>-1;}))s=x;});
+    return a?{x:a,aff:true}:(s?{x:s,aff:false}:null);}
+  if(!(c.unk&&c.moonSwitch)){var m=match(moon.sign);if(m)parts.push('Your Moon in '+SIGNS[moon.sign].n+' ('+PWHAT.moon+') '+(m.aff?'feels at home with ':'is stretched by ')+ph(m.x)+'.');}
+  if(c.asc!==null){var rs=sgn(c.asc),r=match(rs);if(r)parts.push('Your Rising in '+SIGNS[rs].n+' ('+PWHAT.asc+') '+(r.aff?'resonates with ':'is challenged by ')+ph(r.x)+'.');}
+  out.push(big+(parts.length?' '+parts.join(' '):''));
+  var tr=transitsNow(c).slice(0,2);
+  if(tr.length)out.push('Right now in the sky: '+tr.map(function(t){return 'transiting '+PNAME[t.p]+' is '+t.n+' your natal '+PNAME[t.t]+', '+TRM[t.p];}).join('; and ')+'.');
+  return out;
+}
+function wheelSvg(c){
+  var cx=200,cy=200,off=c.asc!==null?c.asc:0;
+  function pt(lon,r){var a=(180+(lon-off))*RAD;return[cx+r*Math.cos(a),cy-r*Math.sin(a)];}
+  function f(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}
+  var ELC=['var(--c-symbol)','var(--c-season)','var(--c-guard)','var(--c-sacred)'],h='<svg viewBox="0 0 400 400" role="img" aria-label="Birth chart wheel" class="wheel">';
+  h+='<circle cx="200" cy="200" r="192" fill="var(--surface)" stroke="var(--line)"/><circle cx="200" cy="200" r="158" fill="none" stroke="var(--line)"/><circle cx="200" cy="200" r="96" fill="var(--bg2)" stroke="var(--line)"/>';
+  for(var i=0;i<12;i++){var a=pt(i*30,192),b=pt(i*30,158),m=pt(i*30+15,175);
+    h+='<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="var(--line)"/>';
+    h+='<text x="'+m[0].toFixed(1)+'" y="'+m[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="17" fill="'+ELC[i%4]+'">'+SGL[i]+'</text>';
+    if(c.asc!==null){var hl=pt(i*30,96),hl2=pt(i*30,158);h+='<line x1="'+hl[0].toFixed(1)+'" y1="'+hl[1].toFixed(1)+'" x2="'+hl2[0].toFixed(1)+'" y2="'+hl2[1].toFixed(1)+'" stroke="var(--line)" stroke-dasharray="2 4"/>';
+      var hn=pt(i*30+15,106),hnum=((i-sgn(c.asc)+12)%12)+1;h+='<text x="'+hn[0].toFixed(1)+'" y="'+hn[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="9" fill="var(--muted)">'+hnum+'</text>';}
+  }
+  if(c.asc!==null){[['asc',c.asc],['mc',c.mc]].forEach(function(q){var a=pt(q[1],96),b=pt(q[1],200);h+='<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="var(--gold)" stroke-width="1.6"/>';
+    var t=pt(q[1],-0+210);h+='';});}
+  var arr=c.bodies.slice().sort(function(a,b){return a.lon-b.lon;}),disp=[];
+  arr.forEach(function(b,i){var d=b.lon;if(i&&d-disp[i-1].d<9)d=disp[i-1].d+9;disp.push({b:b,d:d});});
+  disp.forEach(function(q){var t=pt(q.b.lon,150),g=pt(q.d,132),lab=pt(q.d,114);
+    h+='<line x1="'+t[0].toFixed(1)+'" y1="'+t[1].toFixed(1)+'" x2="'+pt(q.b.lon,158)[0].toFixed(1)+'" y2="'+pt(q.b.lon,158)[1].toFixed(1)+'" stroke="var(--gold)"/>';
+    h+='<text x="'+g[0].toFixed(1)+'" y="'+g[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="17" fill="var(--fg)"><title>'+PNAME[q.b.k]+' '+dm(q.b.lon)+' '+SIGNS[q.b.sign].n+'</title>'+PGL[q.b.k]+'</text>';
+    h+='<text x="'+lab[0].toFixed(1)+'" y="'+lab[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="8" fill="var(--muted)">'+Math.floor(q.b.lon%30)+(q.b.retro&&q.b.k!=='node'?'r':'')+'</text>';});
+  if(c.asc!==null){var ta=pt(c.asc,178),tm=pt(c.mc,178);}
+  h+='</svg>';return h;
+}
+function placeLabel(c){return esc(c.inp.place||'')+(c.inp.place?', ':'')+Math.abs(c.inp.lat).toFixed(2)+(c.inp.lat>=0?'\u00B0N ':'\u00B0S ')+Math.abs(c.inp.lon).toFixed(2)+(c.inp.lon>=0?'\u00B0E':'\u00B0W');}
+function fmtOff(m){var s=m<0?'-':'+',a=Math.abs(m);return 'UTC'+s+Math.floor(a/60)+(a%60?':'+(a%60<10?'0':'')+a%60:'');}
+function fmtD(d){return d.toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'});}
+function renderChart(){
+  var out=$('chartOut'),c=S.chart;
+  if(!c){out.innerHTML='<p class="hint">Enter your birth details above to see your chart. It will also add your Moon, Rising sign and the sky right now to every reading.</p>';return;}
+  var sun=bodyOf(c,'sun'),moon=bodyOf(c,'moon'),h='';
+  function big(k,lon,extra){var s=sgn(lon);return '<div class="b3"><b>'+PNAME[k]+'</b><span class="sg" style="color:var(--c-sacred)">'+SGL[s]+' '+SIGNS[s].n+'</span><small>'+dm(lon)+(extra||'')+'</small><p>'+esc(PWHAT[k])+'</p></div>';}
+  h+='<section class="panel"><h2>Your chart</h2><p class="hint">'+fmtD(c.utc)+(c.unk?', time unknown (noon used)':', '+c.utc.toUTCString().slice(17,22)+' UTC, local '+fmtOff(c.offMin))+', '+placeLabel(c)+'</p>';
+  h+='<div class="b3row">'+big('sun',sun.lon)+big('moon',moon.lon,c.unk&&c.moonSwitch?' (the Moon changed signs that day)':'')+(c.asc!==null?big('asc',c.asc):'<div class="b3"><b>Rising</b><span class="sg">Needs a birth time</span><p>'+esc(PWHAT.asc)+'</p></div>')+'</div>';
+  h+='<div class="card-box wheelbox">'+wheelSvg(c)+'</div>';
+  h+='<p class="mn-note">Rising sign is on the left, with houses numbered counter-clockwise (whole-sign houses). Small numbers by each symbol are degrees within the sign, and r means retrograde.</p></section>';
+  h+='<section class="panel"><h2>Placements</h2><div class="tbl"><table><thead><tr><th>Body</th><th>Sign</th><th>Degree</th>'+(c.asc!==null?'<th>House</th>':'')+'<th>What it shows</th></tr></thead><tbody>';
+  if(c.asc!==null){h+='<tr><td>'+PGL.asc+' Rising</td><td>'+SGL[sgn(c.asc)]+' '+SIGNS[sgn(c.asc)].n+'</td><td>'+dm(c.asc)+'</td><td>1</td><td>'+PWHAT.asc+'</td></tr>';
+    h+='<tr><td>'+PGL.mc+' Midheaven</td><td>'+SGL[sgn(c.mc)]+' '+SIGNS[sgn(c.mc)].n+'</td><td>'+dm(c.mc)+'</td><td>'+(((sgn(c.mc)-sgn(c.asc)+12)%12)+1)+'</td><td>'+PWHAT.mc+'</td></tr>';}
+  c.bodies.forEach(function(b){h+='<tr><td>'+PGL[b.k]+' '+PNAME[b.k]+(b.retro&&b.k!=='node'?' <small>(retrograde)</small>':'')+'</td><td>'+SGL[b.sign]+' '+SIGNS[b.sign].n+'</td><td>'+dm(b.lon)+'</td>'+(c.asc!==null?'<td>'+b.house+'</td>':'')+'<td>'+PWHAT[b.k]+(c.asc!==null?'; here it touches '+HT[b.house]:'')+'</td></tr>';});
+  h+='</tbody></table></div></section>';
+  var bl=balance(c);
+  h+='<section class="panel"><h2>Balance</h2><div class="bal">'+ELN.map(function(n,i){return '<div><b>'+n+'</b><span class="bar"><i style="width:'+(bl.el[i]/bl.n*100)+'%"></i></span><small>'+bl.el[i]+'</small></div>';}).join('')+'</div><div class="bal">'+MODN.map(function(n,i){return '<div><b>'+n+'</b><span class="bar"><i style="width:'+(bl.mo[i]/bl.n*100)+'%"></i></span><small>'+bl.mo[i]+'</small></div>';}).join('')+'</div>';
+  var topE=bl.el.indexOf(Math.max.apply(null,bl.el)),lowE=bl.el.indexOf(Math.min.apply(null,bl.el));
+  var EM=['acts first and with energy','values what is real, steady and physical','thinks, talks and connects','feels deeply and reads the mood'];
+  h+='<p>Counting the Sun through Saturn'+(c.asc!==null?' and the Rising sign':'')+', '+ELN[topE].toLowerCase()+' leads: this part of you '+EM[topE]+'.'+(bl.el[lowE]===0?' No '+ELN[lowE].toLowerCase()+' placements, so you may need to borrow that quality from the people and cards around you.':'')+'</p></section>';
+  var asp=aspectsAmong(pts(c)).slice(0,12);
+  h+='<section class="panel"><h2>Strongest aspects</h2><p class="hint">Angles between planets that sit close to an exact match. Tighter means stronger.</p><ul class="alist">'+asp.map(function(a){return '<li><span>'+PGL[a.a]+' '+PNAME[a.a]+' '+a.n+' '+PGL[a.b]+' '+PNAME[a.b]+'</span><small>'+a.orb.toFixed(1)+'\u00B0</small></li>';}).join('')+'</ul></section>';
+  var cy=cycles(c);
+  function rng(x){return x.a.getFullYear()===x.b.getFullYear()&&x.a.getMonth()===x.b.getMonth()?fmtMY(x.a):fmtMY(x.a)+' to '+fmtMY(x.b);}
+  h+='<section class="panel"><h2>Life cycles</h2><p class="hint">Your lunar nodes return to their birth positions about every 18.6 years. These are the 18-year turning points in your own life. Saturn returns at about 29.5 years, and Jupiter about every 12.</p><div class="cyc"><div><b>Lunar node returns</b><ul class="alist">'+cy.node.map(function(x){return '<li class="'+(x.past?'past':'')+'"><span>Age '+x.age.toFixed(1)+'</span><small>'+fmtD(x.d)+'</small></li>';}).join('')+'</ul></div><div><b>Saturn returns</b><ul class="alist">'+cy.saturn.map(function(x){return '<li class="'+(x.past?'past':'')+'"><span>Age '+Math.round(x.age)+'</span><small>'+rng(x)+'</small></li>';}).join('')+'</ul></div><div><b>Jupiter returns</b><ul class="alist">'+cy.jupiter.map(function(x){return '<li class="'+(x.past?'past':'')+'"><span>Age '+Math.round(x.age)+'</span><small>'+rng(x)+'</small></li>';}).join('')+'</ul></div></div></section>';
+  var tr=transitsNow(c);
+  h+='<section class="panel"><h2>The sky right now</h2><p class="hint">Slow planets close to your Sun, Moon'+(c.asc!==null?', Rising and Midheaven':'')+' today.</p>'+(tr.length?'<ul class="alist">'+tr.map(function(t){return '<li><span>Transiting '+PNAME[t.p]+' '+t.n+' your '+PNAME[t.t]+'<br><small>'+TRM[t.p]+'</small></span><small>'+t.orb.toFixed(1)+'\u00B0</small></li>';}).join('')+'</ul>':'<p>Nothing is exactly aligned with your main points today. The sky is quiet for you.</p>')+'</section>';
+  out.innerHTML=h;
+}
+function setChartFromStore(){
+  var inp=store('aa-oracle-chart-v1');
+  if(inp&&inp.date&&inp.tz){try{S.chart=computeChart(inp);S.sign=bodyOf(S.chart,'sun').sign;}catch(e){S.chart=null;}}
+  fillChartForm(inp);
+}
+function fillChartForm(inp){
+  if(!inp)return;
+  $('bDate').value=inp.date||'';$('bTime').value=inp.time||'';$('bUnk').checked=!!inp.unk;$('bPlace').value=inp.place||'';
+  if(!cityNamed(inp.place)){$('bLat').value=inp.lat;$('bLon').value=inp.lon;$('bTz').value=inp.tz;$('bCustom').open=true;}
+  $('bTime').disabled=!!inp.unk;
+}
+function msg(t,bad){var m=$('bMsg');m.textContent=t||'';m.style.color=bad?'var(--warn)':'var(--muted)';}
+actions.chartcalc=function(){
+  var date=$('bDate').value,time=$('bTime').value,unk=$('bUnk').checked,place=$('bPlace').value.trim(),ct=cityNamed(place),lat,lon,tz;
+  var latV=$('bLat').value.trim(),lonV=$('bLon').value.trim(),tzV=$('bTz').value.trim();
+  if(!date)return msg('Please enter your birth date.',true);
+  if(!unk&&!time)return msg('Enter your birth time, or tick "I do not know my birth time".',true);
+  if(latV!==''&&lonV!==''){lat=parseFloat(latV);lon=parseFloat(lonV);tz=tzV;}
+  else if(ct){lat=ct[1];lon=ct[2];tz=ct[3];place=ct[0];}
+  else return msg('Choose a city from the list, or open "My place is not listed" and enter latitude, longitude and time zone.',true);
+  if(!(lat>=-89&&lat<=89&&lon>=-180&&lon<=180))return msg('Latitude must be between -89 and 89, and longitude between -180 and 180.',true);
+  try{new Intl.DateTimeFormat('en',{timeZone:tz});}catch(e){return msg('Time zone "'+tz+'" was not recognised. Use a name like Pacific/Honolulu.',true);}
+  var inp={date:date,time:time,unk:unk,place:place,lat:lat,lon:lon,tz:tz};
+  try{S.chart=computeChart(inp);}catch(e){return msg('Could not calculate that chart.',true);}
+  store('aa-oracle-chart-v1',inp);S.sign=bodyOf(S.chart,'sun').sign;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sign]'),function(e){e.value=String(S.sign);});store('aa-oracle-sign-v1',S.sign);
+  msg('Chart saved in this browser only.');renderChart();renderReading();renderSky();
+};
+actions.chartclear=function(){
+  S.chart=null;store('aa-oracle-chart-v1',null);['bDate','bTime','bPlace','bLat','bLon','bTz'].forEach(function(i){$(i).value='';});$('bUnk').checked=false;$('bTime').disabled=false;
+  msg('Chart cleared.');renderChart();renderReading();
+};
+document.addEventListener('change',function(e){if(e.target.id==='bUnk')$('bTime').disabled=e.target.checked;});
+(function(){
+  var dl=$('cityList');dl.innerHTML=CITIES.map(function(c){return '<option value="'+esc(c[0])+'">';}).join('');
+  var tzl=$('tzList');try{if(Intl.supportedValuesOf)tzl.innerHTML=Intl.supportedValuesOf('timeZone').map(function(z){return '<option value="'+z+'">';}).join('');}catch(e){}
+})();
+
+/* ---------- round year calendar ---------- */
+var Y={year:new Date().getFullYear(),zoom:1,hemi:'n',entries:{},sel:null};
+(function(){var v=store('aa-oracle-year-v1');if(v){Y.entries=v.entries||{};Y.hemi=v.hemi||'n';}})();
+function saveYear(){store('aa-oracle-year-v1',{entries:Y.entries,hemi:Y.hemi});}
+var MONN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var WDN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function p2(n){return(n<10?'0':'')+n;}
+function dkey(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function daysIn(y){return(new Date(y+1,0,1)-new Date(y,0,1))/86400000;}
+function dIdx(d,y){return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(y,0,1))/86400000);}
+function fIdx(t,y){return(t-new Date(y,0,1))/86400000;} /* fractional day index of an instant */
+function findSun(target,y,m,d){
+  var a=new Date(y,m,d-4).getTime(),b=new Date(y,m,d+4).getTime();
+  for(var i=0;i<40;i++){var mid=(a+b)/2;if(sdiff(sunLon(new Date(mid)),target)<0)a=mid;else b=mid;}
+  return new Date((a+b)/2);
+}
+var yrCache={};
+function yearData(y){
+  if(yrCache[y])return yrCache[y];
+  var eq=[findSun(0,y,2,20),findSun(90,y,5,21),findSun(180,y,8,22),findSun(270,y,11,21)];
+  var ph=[],jd0=new Date(y-1,11,15).getTime()/86400000+2440587.5,k0=Math.floor((jd0-BASE)/SYN*4);
+  for(var k=k0;k<k0+60;k++){
+    var jdm=BASE+k*SYN/4,t0=(jdm-2440587.5)*86400000,tgt=((k%4)+4)%4*90,a=t0-2*86400000,b=t0+2*86400000;
+    for(var i=0;i<40;i++){var mid=(a+b)/2,e=norm360(moonLon(new Date(mid))-sunLon(new Date(mid)));if(sdiff(e,tgt)<0)a=mid;else b=mid;}
+    var d=new Date((a+b)/2);if(d.getFullYear()===y)ph.push({d:d,t:((k%4)+4)%4});
+  }
+  return yrCache[y]={eq:eq,ph:ph};
+}
+var PHN=['New Moon','First Quarter','Full Moon','Last Quarter'];
+function moonInfo(d){
+  var n=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12),e=norm360(moonLon(n)-sunLon(n));
+  return{e:e,ill:(1-Math.cos(e*RAD))/2,name:PH[Math.floor(e/45+.5)%8].n,msign:SIGNS[sgn(moonLon(n))].n,ssign:SIGNS[sgn(sunLon(n))].n};
+}
+var CXY=500;
+function xy(a,r){var t=a*RAD;return[CXY+r*Math.sin(t),CXY-r*Math.cos(t)];}
+function sector(a0,a1,r0,r1){var p=xy(a0,r1),q=xy(a1,r1),s=xy(a1,r0),t=xy(a0,r0);
+  return 'M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+'A'+r1+' '+r1+' 0 '+((a1-a0)>180?1:0)+' 1 '+q[0].toFixed(1)+' '+q[1].toFixed(1)+'L'+s[0].toFixed(1)+' '+s[1].toFixed(1)+'A'+r0+' '+r0+' 0 '+((a1-a0)>180?1:0)+' 0 '+t[0].toFixed(1)+' '+t[1].toFixed(1)+'Z';}
+function rtext(a,r,txt,size,fill,extra){
+  var p=xy(a,r),rot=(a>90&&a<270)?a+180:a;
+  return '<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" transform="rotate('+rot.toFixed(1)+' '+p[0].toFixed(1)+' '+p[1].toFixed(1)+')" text-anchor="middle" dominant-baseline="central" font-size="'+size+'" fill="'+fill+'" '+(extra||'')+'>'+txt+'</text>';
+}
+function seasonNames(){return Y.hemi==='s'?['Summer','Autumn','Winter','Spring']:['Winter','Spring','Summer','Autumn'];}
+function labelFor(k){
+  var p=k.split(':');
+  if(p[0]==='c')return p[1]+' intentions';
+  if(p[0]==='s')return seasonNames()[+p[2]]+' '+p[1];
+  if(p[0]==='m'){var q=p[1].split('-');return MONN[+q[1]-1]+' '+q[0];}
+  var q2=p[1].split('-'),d=new Date(+q2[0],+q2[1]-1,+q2[2]);return WDN[d.getDay()]+', '+MONN[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
+}
+function wheelSvgYear(){
+  var y=Y.year,N=daysIn(y),D=yearData(y),A=function(i){return i/N*360;},h='';
+  var s=[0,fIdx(D.eq[0],y),fIdx(D.eq[1],y),fIdx(D.eq[2],y),fIdx(D.eq[3],y),N],SC=['var(--c-guard)','var(--c-season)','var(--c-sacred)','var(--c-symbol)'],SN=seasonNames();
+  h+='<svg id="yrSvg" viewBox="0 0 1000 1000" role="group" aria-label="Round calendar for '+y+'">';
+  h+='<circle cx="500" cy="500" r="438" fill="var(--bg2)" stroke="var(--line)"/>';
+  /* seasons: segment 0 covers Jan 1 to the March equinox and the December solstice to Dec 31 */
+  [[0,s[1],0],[s[1],s[2],1],[s[2],s[3],2],[s[3],s[4],3],[s[4],N,0]].forEach(function(g){
+    h+='<path d="'+sector(A(g[0]),A(g[1]),126,172)+'" fill="'+SC[g[2]]+'" fill-opacity=".24" stroke="var(--line)" data-y="s:'+y+':'+g[2]+'" class="hit"><title>'+SN[g[2]]+' '+y+'</title></path>';
+  });
+  [[0,s[1],0],[s[1],s[2],1],[s[2],s[3],2],[s[3],s[4],3]].forEach(function(g){var mid=A((g[0]+g[1])/2);h+=rtext(mid,149,SN[g[2]].toUpperCase(),13,'var(--fg)','letter-spacing="3" pointer-events="none"');});
+  h+=rtext(A((s[4]+N)/2),149,SN[0].toUpperCase(),11,'var(--fg)','letter-spacing="2" pointer-events="none"');
+  /* months and days */
+  var acc=0;
+  for(var m=0;m<12;m++){
+    var dm_=new Date(y,m+1,0).getDate(),a0=A(acc),a1=A(acc+dm_);
+    h+='<path d="'+sector(a0,a1,178,250)+'" fill="'+(m%2?'var(--surface)':'var(--bg)')+'" stroke="var(--line)" data-y="m:'+y+'-'+p2(m+1)+'" class="hit"><title>'+MONN[m]+' '+y+'</title></path>';
+    h+=rtext((a0+a1)/2,214,MONN[m].toUpperCase(),15,'var(--fg)','letter-spacing="3" pointer-events="none"');
+    for(var d=1;d<=dm_;d++){
+      var i=acc+d-1,k=y+'-'+p2(m+1)+'-'+p2(d),dt=new Date(y,m,d),wk=dt.getDay()===0||dt.getDay()===6;
+      h+='<path d="'+sector(A(i),A(i+1),256,350)+'" fill="'+(wk?'var(--bg2)':'var(--surface)')+'" stroke="var(--line)" stroke-width=".6" data-y="d:'+k+'" class="hit"><title>'+labelFor('d:'+k)+'</title></path>';
+      if(d===1||d%5===0)h+=rtext(A(i+.5),337,d,8,'var(--muted)','pointer-events="none"');
+      if(Y.entries['d:'+k]){var q=xy(A(i+.5),316);h+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3.2" fill="var(--gold)" pointer-events="none"/>';}
+      var mi=moonInfo(dt),mp=xy(A(i+.5),385);
+      h+='<circle cx="'+mp[0].toFixed(1)+'" cy="'+mp[1].toFixed(1)+'" r="3.4" fill="var(--gold)" fill-opacity="'+(0.12+0.88*mi.ill).toFixed(2)+'" pointer-events="none"/>';
+    }
+    if(Y.entries['m:'+y+'-'+p2(m+1)]){var mq=xy((a0+a1)/2,240);h+='<circle cx="'+mq[0].toFixed(1)+'" cy="'+mq[1].toFixed(1)+'" r="4.5" fill="var(--gold)" pointer-events="none"/>';}
+    acc+=dm_;
+  }
+  [0,1,2,3].forEach(function(i){var a=A(i===0?(s[1]/2):(s[i]+s[i+1])/2);if(Y.entries['s:'+y+':'+i]){var q=xy(a,134);h+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="4.5" fill="var(--gold)" pointer-events="none"/>';}});
+  /* moon ring: principal phases */
+  h+='<circle cx="500" cy="500" r="385" fill="none" stroke="var(--line)" stroke-dasharray="1 5"/>';
+  D.ph.forEach(function(q){var i=fIdx(q.d,y),p=xy(A(i),410),dk=dkey(q.d);
+    var g='<g data-y="d:'+dk+'" class="hit"><title>'+PHN[q.t]+', '+q.d.toLocaleDateString('en',{month:'short',day:'numeric'})+' '+q.d.toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'})+'</title>';
+    if(q.t===2)g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="9" fill="var(--gold)" stroke="var(--gold)"/>';
+    else if(q.t===0)g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="9" fill="var(--bg)" stroke="var(--gold)" stroke-width="2"/>';
+    else{var up=q.t===1;g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="9" fill="var(--bg)" stroke="var(--gold)" stroke-width="1.5"/><path d="M'+p[0].toFixed(1)+' '+(p[1]-9).toFixed(1)+'A9 9 0 0 '+(up?1:0)+' '+p[0].toFixed(1)+' '+(p[1]+9).toFixed(1)+'Z" fill="var(--gold)"/>';}
+    h+=g+'</g>';});
+  /* festival markers on the season ring */
+  var fest=[[1,31],[null,0],[1,1],[null,1],[4,1],[null,2],[7,1],[null,3]];
+  var FD=[[9,31,'Samhain'],[null,3,'Yule'],[1,1,'Imbolc'],[null,0,'Ostara'],[4,1,'Beltane'],[null,1,'Litha'],[7,1,'Lughnasadh'],[null,2,'Mabon']];
+  FD.forEach(function(f,i){
+    var dt=f[0]===null?D.eq[f[1]]:new Date(y,f[0],f[1]),nm=FEST[Y.hemi==='s'?(i+4)%8:i][0],p=xy(A(fIdx(dt,y)),176);
+    h+='<g class="hit" data-y="d:'+dkey(dt)+'"><title>'+nm+' ('+dt.toLocaleDateString('en',{month:'short',day:'numeric'})+')</title><path d="M'+p[0].toFixed(1)+' '+(p[1]-8).toFixed(1)+'l7 8l-7 8l-7 -8Z" fill="var(--gold)" stroke="var(--bg)"/></g>';
+  });
+  /* today */
+  var now=new Date();
+  if(now.getFullYear()===y){var ta=A(dIdx(now,y)+.5),t1=xy(ta,256),t2=xy(ta,352);h+='<line x1="'+t1[0].toFixed(1)+'" y1="'+t1[1].toFixed(1)+'" x2="'+t2[0].toFixed(1)+'" y2="'+t2[1].toFixed(1)+'" stroke="var(--gold)" stroke-width="2.4" pointer-events="none"/>';}
+  /* center */
+  var ce=Y.entries['c:'+y]||'';
+  h+='<circle cx="500" cy="500" r="118" fill="var(--surface)" stroke="var(--gold)" data-y="c:'+y+'" class="hit"><title>Intentions for '+y+'</title></circle>';
+  h+='<text x="500" y="440" text-anchor="middle" font-size="40" fill="var(--gold)" font-family="var(--font-display)" pointer-events="none">'+y+'</text>';
+  if(ce){var words=ce.replace(/\s+/g,' ').split(' '),lines=[],cur='';words.forEach(function(w){if((cur+' '+w).trim().length>22){lines.push(cur);cur=w;}else cur=(cur+' '+w).trim();});lines.push(cur);
+    lines.slice(0,4).forEach(function(l,i){h+='<text x="500" y="'+(485+i*22)+'" text-anchor="middle" font-size="16" fill="var(--fg)" pointer-events="none">'+esc(l+(i===3&&lines.length>4?'\u2026':''))+'</text>';});}
+  else h+='<text x="500" y="490" text-anchor="middle" font-size="16" fill="var(--muted)" pointer-events="none">Tap here to set</text><text x="500" y="514" text-anchor="middle" font-size="16" fill="var(--muted)" pointer-events="none">your intentions</text>';
+  h+='</svg>';return h;
+}
+function renderYear(){
+  var y=Y.year;
+  $('yrLabel').textContent=y;$('yrWrap').innerHTML=wheelSvgYear();
+  var sv=$('yrSvg');sv.style.width=(Y.zoom*100)+'%';
+  $('yrHemi').value=Y.hemi;
+  var D=yearData(y),keys=Object.keys(Y.entries).filter(function(k){var p=k.split(':');return p[1].indexOf(String(y))===0;}).sort(function(a,b){var o={c:0,s:1,m:2,d:3};return o[a[0]]-o[b[0]]||(a<b?-1:1);});
+  $('yrList').innerHTML=keys.length?keys.map(function(k){return '<li><button class="linkish" data-act="yropen" data-k="'+k+'"><b>'+esc(labelFor(k))+'</b></button><span>'+esc(Y.entries[k].slice(0,140))+(Y.entries[k].length>140?'\u2026':'')+'</span></li>';}).join(''):'<li class="hint">No notes yet. Tap the center, a season, a month or any day on the wheel.</li>';
+  var fl=[['Samhain',new Date(y,9,31)],['Yule',D.eq[3]],['Imbolc',new Date(y,1,1)],['Ostara',D.eq[0]],['Beltane',new Date(y,4,1)],['Litha',D.eq[1]],['Lughnasadh',new Date(y,7,1)],['Mabon',D.eq[2]]];
+  var ord=[2,3,4,5,6,7,0,1];
+  $('yrFest').innerHTML=ord.map(function(i){var nm=FEST[Y.hemi==='s'?(i+4)%8:i][0];return '<li><span>'+nm+'</span><small>'+fl[i][1].toLocaleDateString('en',{month:'short',day:'numeric'})+'</small></li>';}).join('');
+  $('yrPhases').innerHTML=D.ph.map(function(q){return '<li><span>'+PHN[q.t]+'</span><small>'+q.d.toLocaleDateString('en',{month:'short',day:'numeric'})+', '+q.d.toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'})+'</small></li>';}).join('');
+  $('yrJson').value=JSON.stringify({app:'angels-and-ancestors-oracle',type:'year-calendar',hemisphere:Y.hemi,entries:Y.entries},null,1);
+}
+function openEdit(k){
+  Y.sel=k;var box=$('yrEdit'),info='',p=k.split(':');
+  if(p[0]==='d'){var q=p[1].split('-'),dt=new Date(+q[0],+q[1]-1,+q[2]),mi=moonInfo(dt);
+    info='Moon: '+mi.name+', about '+Math.round(mi.ill*100)+'% lit, in '+mi.msign+'. Sun in '+mi.ssign+'.';
+    var D=yearData(dt.getFullYear());D.ph.forEach(function(x){if(dkey(x.d)===p[1])info+=' '+PHN[x.t]+' at '+x.d.toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'})+'.';});
+  }
+  $('yrEditTitle').textContent=labelFor(k);$('yrEditInfo').textContent=info;$('yrText').value=Y.entries[k]||'';
+  $('yrDel').hidden=!Y.entries[k];box.hidden=false;$('yrText').focus();box.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+actions.yropen=function(t){openEdit(t.dataset.k);};
+actions.yrsave=function(){var v=$('yrText').value.trim();if(v)Y.entries[Y.sel]=v;else delete Y.entries[Y.sel];saveYear();$('yrEdit').hidden=true;renderYear();};
+actions.yrdel=function(){delete Y.entries[Y.sel];saveYear();$('yrEdit').hidden=true;renderYear();};
+actions.yrcancel=function(){$('yrEdit').hidden=true;};
+actions.yrprev=function(){Y.year--;$('yrEdit').hidden=true;renderYear();};
+actions.yrnext=function(){Y.year++;$('yrEdit').hidden=true;renderYear();};
+actions.yrnow=function(){Y.year=new Date().getFullYear();renderYear();};
+actions.yrzin=function(){Y.zoom=Math.min(3,Y.zoom+.5);renderYear();};
+actions.yrzout=function(){Y.zoom=Math.max(1,Y.zoom-.5);renderYear();};
+actions.yrzreset=function(){Y.zoom=1;renderYear();};
+actions.yrgo=function(){var v=$('yrGo').value;if(!v)return;var q=v.split('-');Y.year=+q[0];renderYear();openEdit('d:'+v);};
+actions.yrcopy=function(){var ta=$('yrJson');ta.select();var ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){$('yrMsg').textContent='Copied. Paste it into a text file to keep a backup.';},function(){$('yrMsg').textContent='Select the text and copy it with your keyboard.';});ok=true;}}catch(e){}
+  if(!ok)$('yrMsg').textContent='Select the text and copy it with your keyboard.';};
+actions.yrimport=function(){
+  try{var o=JSON.parse($('yrImp').value),n=0;if(!o||typeof o.entries!=='object')throw 0;
+    Object.keys(o.entries).forEach(function(k){if(/^(c:\d{4}|s:\d{4}:[0-3]|m:\d{4}-\d{2}|d:\d{4}-\d{2}-\d{2})$/.test(k)&&typeof o.entries[k]==='string'){Y.entries[k]=o.entries[k].slice(0,4000);n++;}});
+    if(o.hemisphere==='s'||o.hemisphere==='n')Y.hemi=o.hemisphere;
+    saveYear();$('yrImp').value='';$('yrMsg').textContent='Imported '+n+' notes.';renderYear();
+  }catch(e){$('yrMsg').textContent='That did not look like a backup from this calendar.';}
+};
+document.addEventListener('click',function(e){
+  var n=e.target.closest&&e.target.closest('#yrSvg [data-y]');if(n)openEdit(n.getAttribute('data-y'));
+});
+document.addEventListener('change',function(e){if(e.target.id==='yrHemi'){Y.hemi=e.target.value;saveYear();renderYear();}});
+
 /* ---------- start ---------- */
-shuffleDeck();resetSlots();renderTabs();renderAll();renderMoonStrip();
+shuffleDeck();resetSlots();(function(){var v=store('aa-oracle-sign-v1');if(typeof v==='number'&&v>=0&&v<12)S.sign=v;})();setChartFromStore();Array.prototype.forEach.call(document.querySelectorAll('[data-sign]'),function(e){e.value=String(S.sign);});renderTabs();renderAll();renderMoonStrip();renderSky();
 renderAll();
 window.__oracleBooted=true;
 function loadArt(){try{ART=JSON.parse($('artdata').textContent);}catch(e){return;}renderAll();if(S.tab==='deck')renderDeck();if(S.pick)renderPicker();}
